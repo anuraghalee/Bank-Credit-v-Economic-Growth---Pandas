@@ -1,0 +1,23 @@
+# Data Sources
+
+All data comes from the Reserve Bank of India, **Handbook of Statistics on Indian States**, which is free on rbi.org.in (Publications → Annual → Handbook of Statistics on Indian States).
+
+Table numbers change between editions, so look up tables by **title**.
+
+| Table title | Used for | Unit |
+|---|---|---|
+| State-wise Credit-Deposit Ratio of Scheduled Commercial Banks – According to Place of Sanction | Part 1 | per cent |
+| State-wise Credit-Deposit Ratio of Scheduled Commercial Banks – According to Place of Utilisation | Part 1 | per cent |
+| State-wise Credit by Scheduled Commercial Banks in India | Parts 2 and 3 | ₹ crore, as at end-March |
+| Gross State Domestic Product at current prices | Parts 2 and 3 | ₹ crore |
+| Gross State Domestic Product at constant prices | Part 3 | ₹ crore |
+
+The credit and deposit tables are compiled by the RBI from its Basic Statistical Returns of Scheduled Commercial Banks.
+
+## Notes on the data
+
+- **Credit basis.** The credit table's title does not say whether credit is counted by sanction or utilisation. It was identified by checking one state's credit ÷ deposits × 100 against the two published CD ratios, and it matched the utilisation table.
+- **Year matching.** The banking tables are as at end-March. GSDP is for the financial year ending in March. So end-March 2015 is paired with GSDP for 2014-15, and GSDP columns are renamed to the year they end in.
+- **PDF to CSV.** The tables were converted from PDF/Excel to CSV (UTF-8). Numbers had Indian-style commas (for example 15,11,273) and dashes for missing values, which were cleaned in pandas.
+- **Boundary changes.** Telangana is separate from 2014. Ladakh appears from 2019-20. Daman & Diu merged into Dadra & Nagar Haveli in 2020.
+- **Rows removed.** Region subtotals and All-India rows are removed before shares are calculated.
