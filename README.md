@@ -55,6 +55,13 @@ Full detail in [`docs/methodology.md`](docs/methodology.md).
 - **Many low-ratio states moved up.** Bihar went from 0.38 to 0.56, Jharkhand from 0.34 to 0.53, Manipur from 0.19 to 0.48 and Andhra Pradesh from 0.68 to 0.95. Sikkim stayed lowest, at about 0.24 in 2025.
 - **No clear lead-lag pattern.** Pairing about 300 state-year observations, neither "credit growth first, GSDP growth next year" nor the reverse shows a clear slope. At the yearly level, this data does not show that credit leads growth, or that growth leads credit.
 
+<img width="1193" height="945" alt="Screenshot 2026-12-14 023217" src="https://github.com/user-attachments/assets/43b95819-ec6f-47f1-83e4-fd63f8812bd8" />
+<img width="1104" height="828" alt="Screenshot 2026-12-14 023053" src="https://github.com/user-attachments/assets/e2c0e8df-23ca-4cec-a245-142cd1be07e1" />
+<img width="1094" height="831" alt="Screenshot 2026-12-14 023007" src="https://github.com/user-attachments/assets/0e39a6e0-b94e-4b26-aaaf-5ed2bf65af43" />
+<img width="1193" height="840" alt="Screenshot 2026-12-14 022753" src="https://github.com/user-attachments/assets/714d756c-5202-4e29-a817-b56dc1eed22b" />
+
+
+
 ## Limitations
 
 - Yearly data cannot order events inside one year. A scatter plot shows no clear link, but no statistical test was run, so the lead-lag result is only visual.
