@@ -1,0 +1,38 @@
+# Methodology
+
+## Part 1: CD ratio, sanction vs utilisation
+
+1. Load both CD ratio tables and convert the year columns to numbers (dashes become missing values).
+2. Select states whose ratio is above 100 in **every** year (2015–2026), and states below 100 in every year, on each basis.
+3. Merge the two "low" groups on state. Sanction minus utilisation is calculated for each year. A negative value means more credit is used in the state than is approved there.
+4. Anti-join: a left merge with `indicator=True`, keeping `left_only` rows, finds states in one low group but not the other.
+
+Logic behind the subtraction: both ratios have the same deposits underneath, so the difference only reflects credit approved versus credit used in the state.
+
+## Part 2: Credit and GSDP shares
+
+1. Drop region subtotal rows from the credit table.
+2. For each year, state share = state value ÷ sum of all states × 100, for both credit and GSDP (current prices, same year).
+3. Merge the two share tables on state, then divide credit share by GSDP share.
+4. Interpretation: 1 means the state gets credit exactly in proportion to its economy. Above 1 means more credit than its economic weight; below 1 means less.
+
+Current-price GSDP is used here because credit is also in current rupees, so both sides use the same yardstick in each year.
+
+## Part 3: Lead-lag
+
+1. **Price index** per state and year = current GSDP ÷ constant GSDP.
+2. **Credit at constant prices** = credit ÷ price index, so credit and constant-price GSDP are both free of price rises.
+3. **Growth** = year-on-year percentage change, for credit and GSDP.
+4. **Scatter plots**, pooled over all states and years:
+   - credit growth in year t against GSDP growth in year t+1 (does credit come first?)
+   - GSDP growth in year t against credit growth in year t+1 (does output come first?)
+5. A rising slope in a plot suggests that direction. A shapeless cloud means no clear link.
+
+Growth rates are used, not levels, because both series rise over time and would look connected even if they weren't.
+
+## Known issues
+
+- 2026 GSDP is incomplete, so 2026 shares are unreliable.
+- Some intermediate tables still contain region and All-India rows.
+- No statistical test was used for lead-lag, only visual inspection.
+- 2021 (COVID) and extreme outliers are not treated separately.
