@@ -39,7 +39,7 @@ All data is from the Reserve Bank of India, *Handbook of Statistics on Indian St
 
 ## Method (short)
 
-Full detail in [`docs/methodology.md`](docs/methodology.md).
+Full detail in [`Data Sources.md`](Data Sources).
 
 1. **High and low lending states.** A state is "high" if its CD ratio is above 100 in every year 2015–2026, and "low" if below 100 in every year. Run on both the sanction and utilisation tables. The two low groups are merged, and the sanction minus utilisation gap is calculated for each year. An anti-join (merge with indicator) finds states present in one low group but not the other.
 2. **Credit vs economy size.** Each state's credit and GSDP (current prices, same year) are divided by the all-state totals to get shares. The ratio of credit share to GSDP share is 1 when a state gets exactly its economic weight in credit. The credit table was checked against the CD ratio tables and counts credit by place of utilisation.
